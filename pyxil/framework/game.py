@@ -102,7 +102,7 @@ class Game(object):
             self.tick()
         pass
 
-    def draw(self, spriteBatch: None):
+    def draw(self, spriteBatch: Union[SpriteBatch, None]):
         """Render the current game frame.
 
         Args:
