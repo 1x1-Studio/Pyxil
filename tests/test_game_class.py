@@ -75,8 +75,8 @@ class TestGameClass(unittest.TestCase):
         gameTime = pyxil.framework.GameTime()
         elapsed = timedelta(milliseconds=16)
 
-        gameTime.advance(elapsed)
-        gameTime.advance(elapsed)
+        gameTime._advance(elapsed)
+        gameTime._advance(elapsed)
 
         self.assertEqual(gameTime.elapsedGameTime, elapsed)
         self.assertEqual(gameTime.totalGameTime, elapsed * 2)
@@ -85,7 +85,7 @@ class TestGameClass(unittest.TestCase):
         gameTime = pyxil.framework.GameTime()
 
         with self.assertRaises(ValueError):
-            gameTime.advance(timedelta(milliseconds=-1))
+            gameTime._advance(timedelta(milliseconds=-1))
 
     def test_game_time_reset(self):
         gameTime = pyxil.framework.GameTime(
@@ -94,7 +94,7 @@ class TestGameClass(unittest.TestCase):
             True,
         )
 
-        gameTime.reset()
+        gameTime._reset()
 
         self.assertEqual(gameTime.totalGameTime, timedelta())
         self.assertEqual(gameTime.elapsedGameTime, timedelta())
@@ -108,3 +108,11 @@ class TestGameClass(unittest.TestCase):
         self.assertFalse(hasattr(gameTime, "total_game_time"))
         self.assertFalse(hasattr(gameTime, "elapsed_game_time"))
         self.assertFalse(hasattr(gameTime, "is_running_slowly"))
+
+    def test_mutating_methods_are_private(self):
+        gameTime = pyxil.framework.GameTime()
+
+        self.assertFalse(hasattr(gameTime, "advance"))
+        self.assertFalse(hasattr(gameTime, "reset"))
+        self.assertTrue(callable(gameTime._advance))
+        self.assertTrue(callable(gameTime._reset))
