@@ -1,3 +1,7 @@
+"""Core classes for creating and running Pyxil applications."""
+
+import time
+from datetime import timedelta
 from typing import Union
 
 from pyxil.framework.gametime import GameTime
@@ -14,12 +18,65 @@ class Game(object):
     resources, implement game logic, and render the current frame.
     """
 
-    def __init__(self):
-        """Initialize a new :class:`Game` instance."""
-        self.gameWindow: Union[GameWindow | GameConsole] = self.__set_window() 
+    def __init__(self, console: bool = False):
+        """
+        Initialize a new :class:`Game` instance.
+
+        Args:
+            console (bool, optional): Whether to use a console window. Defaults to False.
+        """
+        self.spriteBatch: Union[SpriteBatch, None] = SpriteBatch() if not console else None
+        self.gameWindow: Union[GameWindow, GameConsole] = self.__set_window() 
         self.gameTime: GameTime = GameTime()
-        self.spriteBatch: SpriteBatch = SpriteBatch()
+        self._lastFrameTime = None
+        self._targetElapsedGameTime = timedelta(seconds=1 / 60)
         self.initialize()
+
+    @property
+    def targetElapsedGameTime(self):
+        """timedelta: Desired elapsed time for each game frame."""
+        return self._targetElapsedGameTime
+
+    @targetElapsedGameTime.setter
+    def targetElapsedGameTime(self, value):
+        """Set the desired elapsed time for each game frame.
+
+        Args:
+            value (timedelta): A positive frame interval.
+
+        Raises:
+            TypeError: If ``value`` is not a :class:`datetime.timedelta`.
+            ValueError: If ``value`` is zero or negative.
+        """
+        if not isinstance(value, timedelta):
+            raise TypeError("targetElapsedGameTime must be a datetime.timedelta")
+        if value <= timedelta():
+            raise ValueError("targetElapsedGameTime must be greater than zero")
+        self._targetElapsedGameTime = value
+
+    def tick(self):
+        """Measure and apply elapsed time for the next game frame.
+
+        The first call starts the clock and reports no elapsed time. Subsequent
+        calls use a monotonic high-resolution timer and update
+        :attr:`gameTime`.
+
+        Returns:
+            GameTime: The timing information associated with the current frame.
+        """
+        currentTime = time.perf_counter()
+
+        if self._lastFrameTime is None:
+            elapsed = timedelta()
+        else:
+            elapsed = timedelta(
+                seconds=max(0.0, currentTime - self._lastFrameTime)
+            )
+
+        self._lastFrameTime = currentTime
+        isRunningSlowly = elapsed > self._targetElapsedGameTime * 2
+        self.gameTime.advance(elapsed, isRunningSlowly)
+        return self.gameTime
 
     def initialize(self):
         """Initialize the game and prepare its components.
@@ -36,7 +93,13 @@ class Game(object):
             gameTime (None | GameTime): Information about the elapsed time and
                 the current frame. Pass ``None`` only for applications that do
                 not use a game loop.
+
+        Notes:
+            When ``gameTime`` is this game's :attr:`gameTime` instance,
+            :meth:`tick` advances the timing state before the override completes.
         """
+        if gameTime is self.gameTime:
+            self.tick()
         pass
 
     def draw(self, spriteBatch: None):
@@ -50,4 +113,12 @@ class Game(object):
         pass
 
     def __set_window(self):
+        """Create the window or console appropriate for this game instance.
+
+        Returns:
+            GameWindow | GameConsole: A graphical window when a sprite batch is
+                available, otherwise a console window.
+        """
+        if self.spriteBatch is not None:
+            return GameWindow()
         return GameConsole()
