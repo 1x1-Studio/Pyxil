@@ -9,9 +9,9 @@ class GameTime(object):
     The class tracks the total game time, elapsed time for the latest frame,
     and whether the game is running slower than its target frame interval.
 
-    Public timing values are exposed through both camelCase and snake-case
-    properties. Use :meth:`advance` to update the clock and :meth:`reset` to
-    return it to its initial state.
+    Public timing values are exposed through camelCase properties. Use
+    :meth:`advance` to update the clock and :meth:`reset` to return it to its
+    initial state.
     """
 
     def __init__(
@@ -19,10 +19,6 @@ class GameTime(object):
         totalGameTime=None,
         elapsedGameTime=None,
         isRunningSlowly=False,
-        *,
-        total_game_time=None,
-        elapsed_game_time=None,
-        is_running_slowly=None,
     ):
         """Initialize timing information for a game.
 
@@ -32,34 +28,11 @@ class GameTime(object):
                 frame.
             isRunningSlowly (bool, optional): Whether the previous frame ran
                 slower than the target interval.
-            total_game_time (timedelta, optional): Snake-case alias for
-                ``totalGameTime``.
-            elapsed_game_time (timedelta, optional): Snake-case alias for
-                ``elapsedGameTime``.
-            is_running_slowly (bool, optional): Snake-case alias for
-                ``isRunningSlowly``.
-
         Raises:
             TypeError: If a timing value is not a :class:`datetime.timedelta`
                 or the slow-frame value is not a bool.
-            ValueError: If a timing value is negative, or both camelCase and
-                snake-case forms of the same value are provided.
+            ValueError: If a timing value is negative.
         """
-        if total_game_time is not None:
-            if totalGameTime is not None:
-                raise ValueError("Specify totalGameTime or total_game_time, not both")
-            totalGameTime = total_game_time
-
-        if elapsed_game_time is not None:
-            if elapsedGameTime is not None:
-                raise ValueError("Specify elapsedGameTime or elapsed_game_time, not both")
-            elapsedGameTime = elapsed_game_time
-
-        if is_running_slowly is not None:
-            if isRunningSlowly is not False:
-                raise ValueError("Specify isRunningSlowly or is_running_slowly, not both")
-            isRunningSlowly = is_running_slowly
-
         self._total_game_time = self._validate_timedelta(
             totalGameTime if totalGameTime is not None else timedelta(),
             "totalGameTime",
@@ -102,21 +75,6 @@ class GameTime(object):
     @property
     def isRunningSlowly(self):
         """bool: Whether the latest frame ran slower than target performance."""
-        return self._is_running_slowly
-
-    @property
-    def total_game_time(self):
-        """timedelta: Snake-case alias for :attr:`totalGameTime`."""
-        return self._total_game_time
-
-    @property
-    def elapsed_game_time(self):
-        """timedelta: Snake-case alias for :attr:`elapsedGameTime`."""
-        return self._elapsed_game_time
-
-    @property
-    def is_running_slowly(self):
-        """bool: Snake-case alias for :attr:`isRunningSlowly`."""
         return self._is_running_slowly
 
     def advance(self, elapsedGameTime, isRunningSlowly=False):

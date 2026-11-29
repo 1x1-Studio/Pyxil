@@ -54,16 +54,6 @@ class Game(object):
             raise ValueError("targetElapsedGameTime must be greater than zero")
         self._targetElapsedGameTime = value
 
-    @property
-    def target_elapsed_game_time(self):
-        """timedelta: Snake-case alias for :attr:`targetElapsedGameTime`."""
-        return self._targetElapsedGameTime
-
-    @target_elapsed_game_time.setter
-    def target_elapsed_game_time(self, value):
-        """Set :attr:`targetElapsedGameTime` using the snake-case alias."""
-        self.targetElapsedGameTime = value
-
     def tick(self):
         """Measure and apply elapsed time for the next game frame.
 

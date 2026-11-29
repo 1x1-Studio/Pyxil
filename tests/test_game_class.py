@@ -99,3 +99,12 @@ class TestGameClass(unittest.TestCase):
         self.assertEqual(gameTime.totalGameTime, timedelta())
         self.assertEqual(gameTime.elapsedGameTime, timedelta())
         self.assertFalse(gameTime.isRunningSlowly)
+
+    def test_snake_case_aliases_are_not_exposed(self):
+        game = GameTest(console=True)
+        gameTime = pyxil.framework.GameTime()
+
+        self.assertFalse(hasattr(game, "target_elapsed_game_time"))
+        self.assertFalse(hasattr(gameTime, "total_game_time"))
+        self.assertFalse(hasattr(gameTime, "elapsed_game_time"))
+        self.assertFalse(hasattr(gameTime, "is_running_slowly"))
