@@ -10,7 +10,7 @@ class GameTime(object):
     and whether the game is running slower than its target frame interval.
 
     Public timing values are exposed through camelCase properties. Use
-    :meth:`advance` to update the clock and :meth:`reset` to return it to its
+    :meth:`_advance` to update the clock and :meth:`_reset` to return it to its
     initial state.
     """
 
@@ -77,7 +77,7 @@ class GameTime(object):
         """bool: Whether the latest frame ran slower than target performance."""
         return self._is_running_slowly
 
-    def advance(self, elapsedGameTime, isRunningSlowly=False):
+    def _advance(self, elapsedGameTime, isRunningSlowly=False):
         """Advance the clock by one elapsed frame.
 
         Args:
@@ -98,7 +98,7 @@ class GameTime(object):
         self._elapsed_game_time = elapsed
         self._is_running_slowly = slow
 
-    def reset(self):
+    def _reset(self):
         """Reset all timing values to their initial state."""
         self._total_game_time = timedelta()
         self._elapsed_game_time = timedelta()

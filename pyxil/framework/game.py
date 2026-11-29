@@ -75,7 +75,7 @@ class Game(object):
 
         self._lastFrameTime = currentTime
         isRunningSlowly = elapsed > self._targetElapsedGameTime * 2
-        self.gameTime.advance(elapsed, isRunningSlowly)
+        self.gameTime._advance(elapsed, isRunningSlowly)
         return self.gameTime
 
     def initialize(self):
