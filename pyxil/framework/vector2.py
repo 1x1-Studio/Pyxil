@@ -15,3 +15,6 @@ class Vector2(object):
     @property
     def y(self):
         return self.__y
+
+    def zero():
+        return Vector2(0, 0)
