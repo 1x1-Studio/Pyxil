@@ -1,3 +1,5 @@
+"""Core classes for creating and running Pyxil applications."""
+
 import time
 from datetime import timedelta
 from typing import Union
@@ -32,10 +34,20 @@ class Game(object):
 
     @property
     def targetElapsedGameTime(self):
+        """timedelta: Desired elapsed time for each game frame."""
         return self._targetElapsedGameTime
 
     @targetElapsedGameTime.setter
     def targetElapsedGameTime(self, value):
+        """Set the desired elapsed time for each game frame.
+
+        Args:
+            value (timedelta): A positive frame interval.
+
+        Raises:
+            TypeError: If ``value`` is not a :class:`datetime.timedelta`.
+            ValueError: If ``value`` is zero or negative.
+        """
         if not isinstance(value, timedelta):
             raise TypeError("targetElapsedGameTime must be a datetime.timedelta")
         if value <= timedelta():
@@ -44,14 +56,24 @@ class Game(object):
 
     @property
     def target_elapsed_game_time(self):
+        """timedelta: Snake-case alias for :attr:`targetElapsedGameTime`."""
         return self._targetElapsedGameTime
 
     @target_elapsed_game_time.setter
     def target_elapsed_game_time(self, value):
+        """Set :attr:`targetElapsedGameTime` using the snake-case alias."""
         self.targetElapsedGameTime = value
 
     def tick(self):
-        """Measure and apply elapsed time for the next game frame."""
+        """Measure and apply elapsed time for the next game frame.
+
+        The first call starts the clock and reports no elapsed time. Subsequent
+        calls use a monotonic high-resolution timer and update
+        :attr:`gameTime`.
+
+        Returns:
+            GameTime: The timing information associated with the current frame.
+        """
         currentTime = time.perf_counter()
 
         if self._lastFrameTime is None:
@@ -81,6 +103,10 @@ class Game(object):
             gameTime (None | GameTime): Information about the elapsed time and
                 the current frame. Pass ``None`` only for applications that do
                 not use a game loop.
+
+        Notes:
+            When ``gameTime`` is this game's :attr:`gameTime` instance,
+            :meth:`tick` advances the timing state before the override completes.
         """
         if gameTime is self.gameTime:
             self.tick()
@@ -97,6 +123,12 @@ class Game(object):
         pass
 
     def __set_window(self):
+        """Create the window or console appropriate for this game instance.
+
+        Returns:
+            GameWindow | GameConsole: A graphical window when a sprite batch is
+                available, otherwise a console window.
+        """
         if self.spriteBatch is not None:
             return GameWindow()
         return GameConsole()
