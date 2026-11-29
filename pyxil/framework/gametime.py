@@ -4,9 +4,7 @@ from datetime import timedelta
 class GameTime(object):
     """Timing information for the current game frame.
 
-    This is a simplified equivalent of MonoGame's ``GameTime``.  It keeps
-    immutable public values and provides a small internal API for advancing
-    the clock.
+    It keeps immutable public values and provides a small internal API for advancing the clock.
     """
 
     def __init__(
