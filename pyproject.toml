@@ -25,6 +25,9 @@ classifiers = [
     "Topic :: Games/Entertainment"
 ]
 
+[tool.hatch.build.targets.wheel]
+packages = ["pyxil"]
+
 [project.urls]
 Homepage = "https://github.com/Peixe2b/Pyxil"
 Repository = "https://github.com/Peixe2b/Pyxil"
