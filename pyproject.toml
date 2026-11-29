@@ -12,6 +12,7 @@ classifiers = [
     "Environment :: Console :: Curses",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries"
 ]
 
 [project.urls]
