@@ -1,3 +1,5 @@
+import time
+from datetime import timedelta
 from typing import Union
 
 from pyxil.framework.gametime import GameTime
@@ -24,7 +26,45 @@ class Game(object):
         self.spriteBatch: Union[SpriteBatch, None] = SpriteBatch() if not console else None
         self.gameWindow: Union[GameWindow, GameConsole] = self.__set_window() 
         self.gameTime: GameTime = GameTime()
+        self._lastFrameTime = None
+        self._targetElapsedGameTime = timedelta(seconds=1 / 60)
         self.initialize()
+
+    @property
+    def targetElapsedGameTime(self):
+        return self._targetElapsedGameTime
+
+    @targetElapsedGameTime.setter
+    def targetElapsedGameTime(self, value):
+        if not isinstance(value, timedelta):
+            raise TypeError("targetElapsedGameTime must be a datetime.timedelta")
+        if value <= timedelta():
+            raise ValueError("targetElapsedGameTime must be greater than zero")
+        self._targetElapsedGameTime = value
+
+    @property
+    def target_elapsed_game_time(self):
+        return self._targetElapsedGameTime
+
+    @target_elapsed_game_time.setter
+    def target_elapsed_game_time(self, value):
+        self.targetElapsedGameTime = value
+
+    def tick(self):
+        """Measure and apply elapsed time for the next game frame."""
+        currentTime = time.perf_counter()
+
+        if self._lastFrameTime is None:
+            elapsed = timedelta()
+        else:
+            elapsed = timedelta(
+                seconds=max(0.0, currentTime - self._lastFrameTime)
+            )
+
+        self._lastFrameTime = currentTime
+        isRunningSlowly = elapsed > self._targetElapsedGameTime * 2
+        self.gameTime.advance(elapsed, isRunningSlowly)
+        return self.gameTime
 
     def initialize(self):
         """Initialize the game and prepare its components.
@@ -42,6 +82,8 @@ class Game(object):
                 the current frame. Pass ``None`` only for applications that do
                 not use a game loop.
         """
+        if gameTime is self.gameTime:
+            self.tick()
         pass
 
     def draw(self, spriteBatch: None):

@@ -1,4 +1,5 @@
 import unittest
+from datetime import timedelta
 
 import pyxil.framework
 from pyxil.framework.graphics import SpriteBatch
@@ -62,3 +63,39 @@ class TestGameClass(unittest.TestCase):
             i = i - 1
         
         self.assertEqual(counter_update, 5)
+
+    def test_game_time_initial_state(self):
+        gameTime = pyxil.framework.GameTime()
+
+        self.assertEqual(gameTime.totalGameTime, timedelta())
+        self.assertEqual(gameTime.elapsedGameTime, timedelta())
+        self.assertFalse(gameTime.isRunningSlowly)
+
+    def test_game_time_advances(self):
+        gameTime = pyxil.framework.GameTime()
+        elapsed = timedelta(milliseconds=16)
+
+        gameTime.advance(elapsed)
+        gameTime.advance(elapsed)
+
+        self.assertEqual(gameTime.elapsedGameTime, elapsed)
+        self.assertEqual(gameTime.totalGameTime, elapsed * 2)
+
+    def test_game_time_rejects_negative_elapsed_time(self):
+        gameTime = pyxil.framework.GameTime()
+
+        with self.assertRaises(ValueError):
+            gameTime.advance(timedelta(milliseconds=-1))
+
+    def test_game_time_reset(self):
+        gameTime = pyxil.framework.GameTime(
+            timedelta(seconds=1),
+            timedelta(milliseconds=16),
+            True,
+        )
+
+        gameTime.reset()
+
+        self.assertEqual(gameTime.totalGameTime, timedelta())
+        self.assertEqual(gameTime.elapsedGameTime, timedelta())
+        self.assertFalse(gameTime.isRunningSlowly)
