@@ -1,5 +1,7 @@
+from datetime import timedelta
+
 
 class GameTime(object):
-
-    def __init__(self):
-        pass
+    totalGameTime: timedelta
+    elapsedGameTime: timedelta
+    isRunningSlowly: bool
