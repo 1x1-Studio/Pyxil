@@ -1,0 +1,19 @@
+[project]
+name = "pyxil"
+version = "0.1.3"
+authors = [
+    { name = "Paulo Matheus Serra Sampaio", email = "paulo.matheusserrasamp@gmail.com" }
+]
+description = "A powerful framework for creating desktop games with Python."
+readme = "README.md"
+
+classifiers = [
+    "License :: MIT License",
+    "Environment :: Console :: Curses",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/1x1-Studio/Pyxil/tree/main"
+Issues = "https://github.com/1x1-Studio/Pyxil/issues"
