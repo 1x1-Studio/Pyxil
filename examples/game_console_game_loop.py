@@ -1,18 +1,28 @@
-import pyxil.framework as framework
+import pyxil
 
 
-class Game1(framework.Game):
+class Game1(pyxil.framework.Game):
     def __init__(self):
         super().__init__(console=True)
 
     def initialize(self):
+        # Initialize game objects and variables here
         self.running = True
         return super().initialize()
 
-    def update(self, gameTime: None):
+    def update(self, gameTime):
+        # Update game logic here
+        self.key = self.gameWindow.get_stdscr().getkey()
+
+        if self.key == chr(27):
+            self.gameWindow.close()
+            self.running = False
         return super().update(gameTime)
 
-    def draw(self, spriteBatch: None):
+    def draw(self, spriteBatch):
+        # Render game objects here
+        self.gameWindow.get_stdscr().clear()
+        self.gameWindow.get_stdscr().echochar(self.key)
         return super().draw(spriteBatch)
 
 
