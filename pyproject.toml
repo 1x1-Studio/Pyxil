@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pyxil-framework"
-version = "0.2.3"
+version = "0.2.4"
 description = "A Python framework for game development"
 readme = "README.md"
 requires-python = ">=3.10"
