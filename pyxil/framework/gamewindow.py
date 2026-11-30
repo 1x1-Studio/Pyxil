@@ -7,13 +7,24 @@ class GameWindow(object):
             self,
             allowAltF4:bool = True,
             allowUserResizing:bool = True,
-            position: Vector2 = Vector2.zero()
+            position: Vector2 = Vector2.zero(),
+            window_width: int = 840,
+            window_height: int = 760,
+            vertical_sync: bool = True
         ):
         self._allowAltF4 = allowAltF4
         self._allowUserResizing = allowUserResizing
         self._position = position
+        self._window_width = window_width
+        self._window_height = window_height
+        self._vertical_sync = vertical_sync
         self.__graphics_device = GraphicsDevice(
-            PresentationParameters(resizable=allowUserResizing)
+            PresentationParameters(
+                resizable=self._allowUserResizing,
+                back_buffer_width=self._window_width,
+                back_buffer_height=self._window_height,
+                vertical_sync=self._vertical_sync
+            )
         )
 
     @property
