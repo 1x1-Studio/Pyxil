@@ -2,19 +2,19 @@
 
 from dataclasses import dataclass
 import math
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 import glfw
 from OpenGL import GL
-from PIL import Image as PILImage
 
 from pyxil.framework.graphics.graphicsdevice import GraphicsDevice
+from pyxil.framework.graphics.texture2d import Texture2D
 from pyxil.framework.vector2 import Vector2
 
 
 @dataclass(frozen=True)
 class _DrawCommand:
-    image: Optional[PILImage.Image]
+    texture: Optional[Texture2D]
     position: Tuple[float, float]
     size: Tuple[float, float]
     color: Tuple[float, float, float, float]
@@ -28,7 +28,6 @@ class SpriteBatch:
             raise TypeError("graphics_device must be a GraphicsDevice instance")
         self._graphics_device = graphics_device
         self._commands: List[_DrawCommand] = []
-        self._textures: Dict[int, Tuple[PILImage.Image, int]] = {}
         self._begun = False
         self._closed = False
         self._renderable = False
@@ -134,23 +133,27 @@ class SpriteBatch:
 
     def draw(
         self,
-        image: PILImage.Image,
+        texture: Texture2D,
         position: Vector2,
         size: Optional[Vector2] = None,
         color=(1.0, 1.0, 1.0, 1.0),
     ):
-        """Queue a Pillow image at ``position``, optionally scaled and tinted."""
+        """Queue a texture at ``position``, optionally scaled and tinted."""
         self._ensure_begun()
-        if not isinstance(image, PILImage.Image):
-            raise TypeError("image must be a PIL.Image.Image instance")
+        if not isinstance(texture, Texture2D):
+            raise TypeError("texture must be a Texture2D instance")
+        if texture.graphics_device is not self._graphics_device:
+            raise ValueError("texture belongs to a different GraphicsDevice")
+        if texture.is_disposed:
+            raise RuntimeError("Texture2D is disposed")
         position_values = self._vector_values(position, "position")
         if size is None:
-            size_values = (float(image.width), float(image.height))
+            size_values = (float(texture.width), float(texture.height))
         else:
             size_values = self._validate_size(size)
         self._commands.append(
             _DrawCommand(
-                image=image,
+                texture=texture,
                 position=position_values,
                 size=size_values,
                 color=self._color_value(color),
@@ -167,60 +170,12 @@ class SpriteBatch:
         self._ensure_begun()
         self._commands.append(
             _DrawCommand(
-                image=None,
+                texture=None,
                 position=self._vector_values(position, "position"),
                 size=self._validate_size(size),
                 color=self._color_value(color),
             )
         )
-
-    def _texture_for_image(self, image):
-        key = id(image)
-        cached = self._textures.get(key)
-        if cached is not None and cached[0] is image:
-            return cached[1]
-
-        texture = int(GL.glGenTextures(1))
-        if texture == 0:
-            raise RuntimeError("OpenGL could not allocate a texture")
-
-        try:
-            rgba_image = image.convert("RGBA")
-            GL.glBindTexture(GL.GL_TEXTURE_2D, texture)
-            GL.glTexParameteri(
-                GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR
-            )
-            GL.glTexParameteri(
-                GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR
-            )
-            GL.glTexParameteri(
-                GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_S, GL.GL_CLAMP_TO_EDGE
-            )
-            GL.glTexParameteri(
-                GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_T, GL.GL_CLAMP_TO_EDGE
-            )
-            previous_alignment = int(GL.glGetIntegerv(GL.GL_UNPACK_ALIGNMENT))
-            try:
-                GL.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, 1)
-                GL.glTexImage2D(
-                    GL.GL_TEXTURE_2D,
-                    0,
-                    GL.GL_RGBA,
-                    rgba_image.width,
-                    rgba_image.height,
-                    0,
-                    GL.GL_RGBA,
-                    GL.GL_UNSIGNED_BYTE,
-                    rgba_image.tobytes(),
-                )
-            finally:
-                GL.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, previous_alignment)
-        except Exception:
-            GL.glDeleteTextures([texture])
-            raise
-
-        self._textures[key] = (image, texture)
-        return texture
 
     @staticmethod
     def _vertices(position, size):
@@ -238,11 +193,7 @@ class SpriteBatch:
         begin_open = False
         try:
             for command in self._commands:
-                texture = (
-                    None
-                    if command.image is None
-                    else self._texture_for_image(command.image)
-                )
+                texture = command.texture
                 if texture != active_texture:
                     if begin_open:
                         begin_open = False
@@ -251,7 +202,7 @@ class SpriteBatch:
                         GL.glDisable(GL.GL_TEXTURE_2D)
                     else:
                         GL.glEnable(GL.GL_TEXTURE_2D)
-                        GL.glBindTexture(GL.GL_TEXTURE_2D, texture)
+                        texture.bind()
                     GL.glBegin(GL.GL_QUADS)
                     begin_open = True
                     active_texture = texture
@@ -303,22 +254,11 @@ class SpriteBatch:
                 self._begun = False
 
     def close(self):
-        """Release textures owned by this batch."""
+        """Prevent further use of this batch."""
         if self._closed:
             return
         if self._begun:
             raise RuntimeError("end() must be called before closing SpriteBatch")
-
-        if self._graphics_device.is_closed:
-            self._textures.clear()
-            self._closed = True
-            return
-
-        glfw.make_context_current(self._graphics_device.window)
-        textures = [texture for _, texture in self._textures.values()]
-        if textures:
-            GL.glDeleteTextures(textures)
-        self._textures.clear()
         self._closed = True
 
 
