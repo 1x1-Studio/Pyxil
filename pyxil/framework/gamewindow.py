@@ -33,3 +33,6 @@ class GameWindow(object):
 
     def close(self) -> None:
         self.__graphics_device.close()
+
+    def set_title(self, title: str) -> None:
+        self.__graphics_device.window.set_title(title)
