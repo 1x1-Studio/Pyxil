@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyxil | SpriteBatch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/content_index.css">
+    <link rel="stylesheet" href="../styles/learn_components.css">
+    <link rel="shortcut icon" href="../assets/favicon.ico" type="image/x-icon">
+</head>
+<body class="learn-page">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html" aria-label="Pyxil home">
+                    <img class="brand-logo" src="../assets/icon.png" alt="">
+                </a>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../docs.html">Learn</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../team.html">Team</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="learn-layout learn-layout--article">
+        <article class="learn-content">
+            <header class="learn-heading" id="class-name">
+                <h1>SpriteBatch</h1>
+            </header>
+
+            <section id="summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Summary</h2>
+                <p>
+                    Queues Pillow images and filled rectangles and submits them to a
+                    <a href="./graphicsdevice.html"><code>GraphicsDevice</code></a> through
+                    its OpenGL compatibility context. Draw commands use framebuffer pixel
+                    coordinates with their origin at the top-left of the viewport.
+                </p>
+            </section>
+
+            <section id="definition" aria-labelledby="definition-title">
+                <h2 id="definition-title">Definition</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Namespace</th>
+                                <td><code>Pyxil.Framework.Graphics</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Syntax</th>
+                                <td><code>class SpriteBatch</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Image type</th>
+                                <td><code>PIL.Image.Image</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="constructor" aria-labelledby="constructor-title">
+                <h2 id="constructor-title">Constructor</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Signature</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>SpriteBatch(graphics_device: GraphicsDevice)</code></td>
+                                <td>Creates a batch associated with an open graphics device. The device must remain open while the batch is used.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="methods" aria-labelledby="methods-title">
+                <h2 id="methods-title">Methods</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Signature</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>begin()</code></th>
+                                <td>Starts a batch and saves the OpenGL state. Call before queuing draw commands.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>draw(image: PIL.Image.Image, position: Vector2, size: Vector2 | None = None, color=(1, 1, 1, 1))</code></th>
+                                <td>Queues a Pillow image. If <code>size</code> is omitted, the image's original dimensions are used. <code>color</code> is an optional RGBA tint with components from 0.0 to 1.0.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>draw_rectangle(position: Vector2, size: Vector2, color=(1, 1, 1, 1))</code></th>
+                                <td>Queues a filled rectangle. Its size must be non-negative; color is RGBA with components from 0.0 to 1.0.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>end()</code></th>
+                                <td>Submits queued draws and restores the OpenGL state. Each <code>begin()</code> must have a matching <code>end()</code>.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>close()</code></th>
+                                <td>Releases cached OpenGL textures. Call after the final batch and before closing the graphics device.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="example" aria-labelledby="example-title">
+                <h2 id="example-title">Example</h2>
+                <pre><code>from PIL import Image
+from pyxil.framework.vector2 import Vector2
+
+def draw(self, spriteBatch):
+    spriteBatch.begin()
+    spriteBatch.draw(self.player_image, Vector2(32, 48))
+    spriteBatch.draw(
+        Image.open("assets/icon.png").convert("RGBA"),
+        Vector2(100, 48),
+        Vector2(64, 64),
+    )
+    spriteBatch.draw_rectangle(
+        Vector2(32, 160),
+        Vector2(120, 24),
+        color=(0.2, 0.7, 1.0, 1.0),
+    )
+    spriteBatch.end()
+    super().draw(spriteBatch)</code></pre>
+                <p>
+                    In a <code>Game</code> subclass, the base update clears the back
+                    buffer before drawing and the base draw presents it after the batch
+                    has ended. <code>SpriteBatch</code> is unavailable in console mode.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer fluid-container">
+        <div class="site-footer__content">
+            <div class="site-footer__columns">
+                <section class="site-footer__column" aria-labelledby="footer-pyxil">
+                    <h2 id="footer-pyxil">Pyxil</h2>
+                    <a href="../docs.html">Documentation</a>
+                    <a href="../community.html">Community</a>
+                    <a href="../team.html">Team members</a>
+                    <a href="../index.html">Home</a>
+                </section>
+                <section class="site-footer__column" aria-labelledby="footer-involved">
+                    <h2 id="footer-involved">Get Involved</h2>
+                    <a href="https://github.com/1x1-Studio/Pyxil/tree/main">Source Code</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/issues">Report Issues</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/blob/main/LICENSE">MIT License</a>
+                </section>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
