@@ -83,6 +83,8 @@ class GraphicsDevice(object):
         self._acquire_glfw()
         self._glfw_acquired = True
         try:
+            glfw.window_hint(glfw.CONTEXT_VERSION_MAJOR, 2)
+            glfw.window_hint(glfw.CONTEXT_VERSION_MINOR, 1)
             glfw.window_hint(
                 glfw.VISIBLE,
                 glfw.TRUE if presentation_parameters.visible else glfw.FALSE,

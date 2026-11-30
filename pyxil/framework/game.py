@@ -8,7 +8,7 @@ from pyxil.framework.gametime import GameTime
 from pyxil.framework.gamewindow import GameWindow
 from pyxil.framework.gameconsole import GameConsole
 
-from pyxil.framework.graphics import SpriteBatch
+from pyxil.framework.graphics import GraphicsDevice, SpriteBatch
 
 
 class Game(object):
@@ -25,8 +25,18 @@ class Game(object):
         Args:
             console (bool, optional): Whether to use a console window. Defaults to False.
         """
-        self.spriteBatch: Union[SpriteBatch, None] = SpriteBatch() if not console else None
-        self.gameWindow: Union[GameWindow, GameConsole] = self.__set_window() 
+        self.running = True
+        self.gameWindow: Union[GameWindow, GameConsole] = self.__set_window(console)
+        self.graphicsDevice: Union[GraphicsDevice, None] = (
+            self.gameWindow.graphics_device
+            if isinstance(self.gameWindow, GameWindow)
+            else None
+        )
+        self.spriteBatch: Union[SpriteBatch, None] = (
+            SpriteBatch(self.graphicsDevice)
+            if self.graphicsDevice is not None
+            else None
+        )
         self.gameTime: GameTime = GameTime()
         self._lastFrameTime = None
         self._targetElapsedGameTime = timedelta(seconds=1 / 60)
@@ -104,7 +114,8 @@ class Game(object):
 
             if device.should_close:
                 self.running = False
-                self.gameWindow.close()
+            else:
+                device.clear()
         
         if gameTime is self.gameTime:
             self.tick()
@@ -117,19 +128,20 @@ class Game(object):
                 graphics for rendering. Pass ``None`` when rendering is not
                 needed or is handled by another mechanism.
         """
-        if isinstance(self.gameWindow, GameWindow):
-            device = self.gameWindow.graphics_device
-            if not device.is_closed:
-                device.clear()
-                device.present()
+        if self.graphicsDevice is None or self.graphicsDevice.is_closed:
+            return
+        if self.graphicsDevice.should_close:
+            if self.spriteBatch is not None:
+                self.spriteBatch.close()
+            self.gameWindow.close()
+            return
+        self.graphicsDevice.present()
 
-    def __set_window(self):
+    def __set_window(self, console: bool):
         """Create the window or console appropriate for this game instance.
 
         Returns:
             GameWindow | GameConsole: A graphical window when a sprite batch is
                 available, otherwise a console window.
         """
-        if self.spriteBatch is not None:
-            return GameWindow()
-        return GameConsole()
+        return GameConsole() if console else GameWindow()

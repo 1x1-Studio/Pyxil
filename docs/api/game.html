@@ -110,10 +110,16 @@
                                 </td>
                             </tr>
                             <tr>
+                                <th scope="row"><code>graphicsDevice</code></th>
+                                <td><code>GraphicsDevice | None</code></td>
+                                <td>The OpenGL device for graphical games; <code>None</code> for console games.</td>
+                            </tr>
+                            <tr>
                                 <th scope="row"><code>spriteBatch</code></th>
-                                <td><code>SpriteBatch</code></td>
+                                <td><code>SpriteBatch | None</code></td>
                                 <td>
-                                    Specifies the screen to be drawn.
+                                    Queues images and rectangles for the graphics device.
+                                    It is <code>None</code> in console mode.
                                 </td>
                             </tr>
                         </tbody>
@@ -138,11 +144,11 @@
                             </tr>
                             <tr>
                                 <th scope="row"><code>update(gameTime: GameTime | None)</code></th>
-                                <td>Updates the game based on GameTime.</td>
+                                <td>Processes graphical window events, clears the back buffer, and updates the game time.</td>
                             </tr>
                             <tr>
                                 <th scope="row"><code>draw(spriteBatch: SpriteBatch | None)</code></th>
-                                <td>Renders objects on the screen.</td>
+                                <td>Presents the completed frame for graphical games.</td>
                             </tr>
                             <tr>
                                 <th scope="row"><code>tick()</code></th>
