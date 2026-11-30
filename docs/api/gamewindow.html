@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyxil | GameWindow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/content_index.css">
+    <link rel="stylesheet" href="../styles/learn_components.css">
+    <link rel="shortcut icon" href="../assets/favicon.ico" type="image/x-icon">
+</head>
+<body class="learn-page">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html" aria-label="Pyxil home">
+                    <img class="brand-logo" src="../assets/icon.png" alt="">
+                </a>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../docs.html">Learn</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../team.html">Team</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="learn-layout learn-layout--article">
+        <article class="learn-content">
+            <header class="learn-heading" id="class-name">
+                <h1>GameWindow</h1>
+            </header>
+
+            <section id="summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Summary</h2>
+                <p>
+                    Stores configuration values for a graphical game window, including
+                    whether Alt+F4 is allowed, whether resizing is allowed, and the
+                    window position. The current implementation stores these values;
+                    it does not yet create or control a native operating-system window.
+                </p>
+            </section>
+
+            <section id="definition" aria-labelledby="definition-title">
+                <h2 id="definition-title">Definition</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Namespace</th>
+                                <td><code>Pyxil.Framework</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Syntax</th>
+                                <td><code>class GameWindow(object)</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="constructor" aria-labelledby="constructor-title">
+                <h2 id="constructor-title">Constructor</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Signature</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>GameWindow(allowAltF4: bool = True, allowUserResizing: bool = True, position: Vector2 = Vector2.zero())</code></td>
+                                <td>Creates a configuration object with the supplied window options.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="parameters" aria-labelledby="parameters-title">
+                <h2 id="parameters-title">Parameters</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Default</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>allowAltF4</code></th>
+                                <td><code>bool</code></td>
+                                <td><code>True</code></td>
+                                <td>Configuration flag indicating whether the Alt+F4 shortcut is allowed. It is stored as <code>_allowAltF4</code>; no window behavior is currently connected to it.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>allowUserResizing</code></th>
+                                <td><code>bool</code></td>
+                                <td><code>True</code></td>
+                                <td>Configuration flag indicating whether the user may resize the window. It is stored as <code>_allowUserResizing</code>; no native window is currently created.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>position</code></th>
+                                <td><code>Vector2</code></td>
+                                <td><code>Vector2.zero()</code></td>
+                                <td>Initial position value stored as <code>_position</code>. The default vector has coordinates <code>(0, 0)</code>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="stored-values" aria-labelledby="stored-values-title">
+                <h2 id="stored-values-title">Stored values</h2>
+                <p>
+                    The constructor saves its arguments in the internal attributes
+                    <code>_allowAltF4</code>, <code>_allowUserResizing</code>, and
+                    <code>_position</code>. The current class does not expose public
+                    properties or methods for reading or changing these values after
+                    construction.
+                </p>
+            </section>
+
+            <section id="example" aria-labelledby="example-title">
+                <h2 id="example-title">Example</h2>
+                <pre><code>from pyxil.framework.gamewindow import GameWindow
+from pyxil.framework.vector2 import Vector2
+
+window_options = GameWindow(
+    allowAltF4=False,
+    allowUserResizing=True,
+    position=Vector2(100, 80),
+)</code></pre>
+                <p>
+                    This example creates the configuration object only. It does not open
+                    a window or apply the values to an operating-system window.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer fluid-container">
+        <div class="site-footer__content">
+            <div class="site-footer__columns">
+                <section class="site-footer__column" aria-labelledby="footer-pyxil">
+                    <h2 id="footer-pyxil">Pyxil</h2>
+                    <a href="../docs.html">Documentation</a>
+                    <a href="../community.html">Community</a>
+                    <a href="../team.html">Team members</a>
+                    <a href="../index.html">Home</a>
+                </section>
+                <section class="site-footer__column" aria-labelledby="footer-involved">
+                    <h2 id="footer-involved">Get Involved</h2>
+                    <a href="https://github.com/1x1-Studio/Pyxil/tree/main">Source Code</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/issues">Report Issues</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/blob/main/LICENSE">MIT License</a>
+                </section>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

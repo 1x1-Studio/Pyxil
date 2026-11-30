@@ -98,9 +98,16 @@ class Game(object):
             When ``gameTime`` is this game's :attr:`gameTime` instance,
             :meth:`tick` advances the timing state before the override completes.
         """
+        if isinstance(self.gameWindow, GameWindow):
+            device = self.gameWindow.graphics_device
+            device.process_events()
+
+            if device.should_close:
+                self.running = False
+                self.gameWindow.close()
+        
         if gameTime is self.gameTime:
             self.tick()
-        pass
 
     def draw(self, spriteBatch: Union[SpriteBatch, None]):
         """Render the current game frame.
@@ -110,7 +117,11 @@ class Game(object):
                 graphics for rendering. Pass ``None`` when rendering is not
                 needed or is handled by another mechanism.
         """
-        pass
+        if isinstance(self.gameWindow, GameWindow):
+            device = self.gameWindow.graphics_device
+            if not device.is_closed:
+                device.clear()
+                device.present()
 
     def __set_window(self):
         """Create the window or console appropriate for this game instance.

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyxil | GraphicsDevice</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/content_index.css">
+    <link rel="stylesheet" href="../styles/learn_components.css">
+    <link rel="shortcut icon" href="../assets/favicon.ico" type="image/x-icon">
+</head>
+<body class="learn-page">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html" aria-label="Pyxil home">
+                    <img class="brand-logo" src="../assets/icon.png" alt="">
+                </a>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../docs.html">Learn</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../team.html">Team</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="learn-layout learn-layout--article">
+        <article class="learn-content">
+            <header class="learn-heading" id="class-name">
+                <h1>GraphicsDevice</h1>
+            </header>
+
+            <section id="summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Summary</h2>
+                <p>
+                    Creates and manages a GLFW window and its OpenGL context. It owns
+                    the rendering viewport, clears frame buffers, presents rendered
+                    frames, and processes window events.
+                </p>
+            </section>
+
+            <section id="definition" aria-labelledby="definition-title">
+                <h2 id="definition-title">Definition</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Namespace</th>
+                                <td><code>Pyxil.Framework.Graphics</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Syntax</th>
+                                <td><code>class GraphicsDevice</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Backend</th>
+                                <td><code>GLFW</code> window management and <code>PyOpenGL</code> rendering</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="constructors" aria-labelledby="constructors-title">
+                <h2 id="constructors-title">Constructor</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>GraphicsDevice(presentation_parameters: PresentationParameters | None = None)</code></th>
+                                <td>
+                                    Initializes GLFW, creates a window and OpenGL context,
+                                    and configures the initial viewport. Uses default
+                                    presentation parameters when none are provided.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="configuration" aria-labelledby="configuration-title">
+                <h2 id="configuration-title">Configuration types</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Type</th>
+                                <th scope="col">Fields</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><a href="./presentationparameters.html"><code>PresentationParameters</code></a></th>
+                                <td><code>back_buffer_width</code>, <code>back_buffer_height</code>, <code>window_title</code>, <code>visible</code>, <code>resizable</code>, <code>vertical_sync</code></td>
+                                <td>Window dimensions and options used to create the device. Defaults to 800 by 600 pixels, visible, resizable, with vertical synchronization.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><a href="./viewport.html"><code>Viewport</code></a></th>
+                                <td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+                                <td>Immutable rectangle in framebuffer pixels. Coordinates and dimensions must be non-negative integers.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="properties" aria-labelledby="properties-title">
+                <h2 id="properties-title">Properties</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>window</code></th>
+                                <td>GLFW window handle</td>
+                                <td>Returns the active native window. Raises <code>RuntimeError</code> after the device is closed.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>presentation_parameters</code></th>
+                                <td><code>PresentationParameters</code></td>
+                                <td>Returns the device's presentation configuration. Resizing the framebuffer updates its stored dimensions.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>viewport</code></th>
+                                <td><code>Viewport</code></td>
+                                <td>Gets or sets the active OpenGL viewport. Setting it updates the current context.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>clear_color</code></th>
+                                <td>Four floats in the range <code>0.0</code> to <code>1.0</code></td>
+                                <td>RGBA color used when clearing the frame buffers. Defaults to opaque black.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>is_closed</code></th>
+                                <td><code>bool</code></td>
+                                <td>Indicates whether the window and device have been released.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>should_close</code></th>
+                                <td><code>bool</code></td>
+                                <td>Indicates whether a close request has been received by the window.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="methods" aria-labelledby="methods-title">
+                <h2 id="methods-title">Methods</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>clear(color: tuple | None = None)</code></th>
+                                <td>Clears the color, depth, and stencil buffers. An optional RGBA color becomes the new clear color.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>present()</code></th>
+                                <td>Swaps the front and back buffers to display the rendered frame.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>process_events()</code></th>
+                                <td>Processes pending GLFW events. Call this regularly in the game loop.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>request_close()</code></th>
+                                <td>Requests that the window close; check <code>should_close</code> in the game loop.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>close()</code></th>
+                                <td>Destroys the window and releases GLFW when the last graphics device is closed. Safe to call more than once.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="example" aria-labelledby="example-title">
+                <h2 id="example-title">Example</h2>
+                <pre><code>from pyxil.framework.graphics import GraphicsDevice, PresentationParameters
+
+parameters = PresentationParameters(back_buffer_width=1280, back_buffer_height=720)
+with GraphicsDevice(parameters) as device:
+    while not device.should_close:
+        device.process_events()
+        device.clear((0.1, 0.1, 0.15, 1.0))
+        # Submit drawing commands here.
+        device.present()</code></pre>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer fluid-container">
+        <div class="site-footer__content">
+            <div class="site-footer__columns">
+                <section class="site-footer__column" aria-labelledby="footer-pyxil">
+                    <h2 id="footer-pyxil">Pyxil</h2>
+                    <a href="../docs.html">Documentation</a>
+                    <a href="../community.html">Community</a>
+                    <a href="../team.html">Team members</a>
+                    <a href="../index.html">Home</a>
+                </section>
+                <section class="site-footer__column" aria-labelledby="footer-involved">
+                    <h2 id="footer-involved">Get Involved</h2>
+                    <a href="https://github.com/1x1-Studio/Pyxil/tree/main">Source Code</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/issues">Report Issues</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/blob/main/LICENSE">MIT License</a>
+                </section>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

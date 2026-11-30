@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyxil | Viewport</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/content_index.css">
+    <link rel="stylesheet" href="../styles/learn_components.css">
+    <link rel="shortcut icon" href="../assets/favicon.ico" type="image/x-icon">
+</head>
+<body class="learn-page">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html" aria-label="Pyxil home">
+                    <img class="brand-logo" src="../assets/icon.png" alt="">
+                </a>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../docs.html">Learn</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../team.html">Team</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="learn-layout learn-layout--article">
+        <article class="learn-content">
+            <header class="learn-heading" id="class-name">
+                <h1>Viewport</h1>
+            </header>
+
+            <section id="summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Summary</h2>
+                <p>
+                    Immutable rectangle that selects the pixel area OpenGL uses to map
+                    rendered coordinates to a framebuffer. Assign a <code>Viewport</code>
+                    to the <code>viewport</code> property of
+                    <a href="./graphicsdevice.html"><code>GraphicsDevice</code></a> to apply it.
+                </p>
+            </section>
+
+            <section id="definition" aria-labelledby="definition-title">
+                <h2 id="definition-title">Definition</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Namespace</th>
+                                <td><code>Pyxil.Framework.Graphics</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Syntax</th>
+                                <td><code>@dataclass(frozen=True) class Viewport</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="constructor" aria-labelledby="constructor-title">
+                <h2 id="constructor-title">Constructor</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Signature</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>Viewport(x: int, y: int, width: int, height: int)</code></td>
+                                <td>Creates an immutable viewport rectangle measured in framebuffer pixels.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="properties" aria-labelledby="properties-title">
+                <h2 id="properties-title">Fields</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>x</code></th>
+                                <td><code>int</code></td>
+                                <td>Horizontal origin of the viewport in framebuffer pixels.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>y</code></th>
+                                <td><code>int</code></td>
+                                <td>Vertical origin of the viewport in framebuffer pixels. The coordinates are passed to OpenGL's <code>glViewport</code>.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>width</code></th>
+                                <td><code>int</code></td>
+                                <td>Viewport width in pixels. Zero is allowed, including when a window is minimized.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>height</code></th>
+                                <td><code>int</code></td>
+                                <td>Viewport height in pixels. Zero is allowed, including when a window is minimized.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    All fields must be integers; non-integer values raise
+                    <code>TypeError</code>. Coordinates and dimensions cannot be negative;
+                    negative values raise <code>ValueError</code>. The frozen dataclass
+                    prevents changing fields after creation.
+                </p>
+            </section>
+
+            <section id="example" aria-labelledby="example-title">
+                <h2 id="example-title">Example</h2>
+                <pre><code>from pyxil.framework.graphics import GraphicsDevice, Viewport
+
+with GraphicsDevice() as device:
+    device.viewport = Viewport(x=0, y=0, width=800, height=600)
+    device.clear()
+    device.present()</code></pre>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer fluid-container">
+        <div class="site-footer__content">
+            <div class="site-footer__columns">
+                <section class="site-footer__column" aria-labelledby="footer-pyxil">
+                    <h2 id="footer-pyxil">Pyxil</h2>
+                    <a href="../docs.html">Documentation</a>
+                    <a href="../community.html">Community</a>
+                    <a href="../team.html">Team members</a>
+                    <a href="../index.html">Home</a>
+                </section>
+                <section class="site-footer__column" aria-labelledby="footer-involved">
+                    <h2 id="footer-involved">Get Involved</h2>
+                    <a href="https://github.com/1x1-Studio/Pyxil/tree/main">Source Code</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/issues">Report Issues</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/blob/main/LICENSE">MIT License</a>
+                </section>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
