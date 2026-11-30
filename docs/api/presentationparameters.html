@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyxil | PresentationParameters</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/content_index.css">
+    <link rel="stylesheet" href="../styles/learn_components.css">
+    <link rel="shortcut icon" href="../assets/favicon.ico" type="image/x-icon">
+</head>
+<body class="learn-page">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html" aria-label="Pyxil home">
+                    <img class="brand-logo" src="../assets/icon.png" alt="">
+                </a>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../docs.html">Learn</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../team.html">Team</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="learn-layout learn-layout--article">
+        <article class="learn-content">
+            <header class="learn-heading" id="class-name">
+                <h1>PresentationParameters</h1>
+            </header>
+
+            <section id="summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Summary</h2>
+                <p>
+                    Immutable configuration passed to <a href="./graphicsdevice.html"><code>GraphicsDevice</code></a>
+                    when creating its GLFW window and OpenGL context. It defines the initial
+                    back-buffer dimensions, window title, visibility, resizability, and vertical synchronization.
+                </p>
+            </section>
+
+            <section id="definition" aria-labelledby="definition-title">
+                <h2 id="definition-title">Definition</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Namespace</th>
+                                <td><code>Pyxil.Framework.Graphics</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Syntax</th>
+                                <td><code>@dataclass(frozen=True) class PresentationParameters</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="constructor" aria-labelledby="constructor-title">
+                <h2 id="constructor-title">Constructor</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Signature</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>PresentationParameters(back_buffer_width=800, back_buffer_height=600, window_title="Pyxil", visible=True, resizable=True, vertical_sync=True)</code></td>
+                                <td>Creates a validated, immutable set of window and presentation options.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="properties" aria-labelledby="properties-title">
+                <h2 id="properties-title">Fields</h2>
+                <div class="learn-table-wrap">
+                    <table class="learn-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Default</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row"><code>back_buffer_width</code></th>
+                                <td><code>int</code></td>
+                                <td><code>800</code></td>
+                                <td>Initial back-buffer width in pixels. Must be a positive integer; booleans are not accepted.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>back_buffer_height</code></th>
+                                <td><code>int</code></td>
+                                <td><code>600</code></td>
+                                <td>Initial back-buffer height in pixels. Must be a positive integer; booleans are not accepted.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>window_title</code></th>
+                                <td><code>str</code></td>
+                                <td><code>"Pyxil"</code></td>
+                                <td>Title displayed by the GLFW window.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>visible</code></th>
+                                <td><code>bool</code></td>
+                                <td><code>True</code></td>
+                                <td>Whether the window is visible when it is created.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>resizable</code></th>
+                                <td><code>bool</code></td>
+                                <td><code>True</code></td>
+                                <td>Whether the user can resize the window.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>vertical_sync</code></th>
+                                <td><code>bool</code></td>
+                                <td><code>True</code></td>
+                                <td>Enables vertical synchronization by setting the GLFW swap interval to one. When false, the swap interval is zero.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    The dimensions must be positive integers, and each option flag must
+                    be a boolean. Invalid dimensions raise <code>ValueError</code>;
+                    invalid field types raise <code>TypeError</code>. Instances are frozen,
+                    so their fields cannot be reassigned after construction.
+                </p>
+            </section>
+
+            <section id="example" aria-labelledby="example-title">
+                <h2 id="example-title">Example</h2>
+                <pre><code>from pyxil.framework.graphics import GraphicsDevice, PresentationParameters
+
+parameters = PresentationParameters(
+    back_buffer_width=1280,
+    back_buffer_height=720,
+    window_title="My game",
+    vertical_sync=False,
+)
+
+with GraphicsDevice(parameters) as device:
+    device.clear()
+    device.present()</code></pre>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer fluid-container">
+        <div class="site-footer__content">
+            <div class="site-footer__columns">
+                <section class="site-footer__column" aria-labelledby="footer-pyxil">
+                    <h2 id="footer-pyxil">Pyxil</h2>
+                    <a href="../docs.html">Documentation</a>
+                    <a href="../community.html">Community</a>
+                    <a href="../team.html">Team members</a>
+                    <a href="../index.html">Home</a>
+                </section>
+                <section class="site-footer__column" aria-labelledby="footer-involved">
+                    <h2 id="footer-involved">Get Involved</h2>
+                    <a href="https://github.com/1x1-Studio/Pyxil/tree/main">Source Code</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/issues">Report Issues</a>
+                    <a href="https://github.com/1x1-Studio/Pyxil/blob/main/LICENSE">MIT License</a>
+                </section>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
