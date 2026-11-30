@@ -1,11 +1,12 @@
 """OpenGL graphics device and its presentation configuration."""
 
-from dataclasses import dataclass, replace
 import math
 import threading
+import glfw
+
+from dataclasses import dataclass, replace
 from typing import Optional
 
-import glfw
 from OpenGL import GL
 
 

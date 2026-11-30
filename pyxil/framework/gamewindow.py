@@ -8,6 +8,7 @@ class GameWindow(object):
             allowAltF4:bool = True,
             allowUserResizing:bool = True,
             position: Vector2 = Vector2.zero(),
+            window_title: str = "Pyxil",
             window_width: int = 840,
             window_height: int = 760,
             vertical_sync: bool = True
@@ -15,11 +16,13 @@ class GameWindow(object):
         self._allowAltF4 = allowAltF4
         self._allowUserResizing = allowUserResizing
         self._position = position
+        self._window_title = window_title
         self._window_width = window_width
         self._window_height = window_height
         self._vertical_sync = vertical_sync
         self.__graphics_device = GraphicsDevice(
             PresentationParameters(
+                window_title=self._window_title,
                 resizable=self._allowUserResizing,
                 back_buffer_width=self._window_width,
                 back_buffer_height=self._window_height,
@@ -35,4 +38,5 @@ class GameWindow(object):
         self.__graphics_device.close()
 
     def set_title(self, title: str) -> None:
+        self._window_title = title
         self.__graphics_device.window.set_title(title)
