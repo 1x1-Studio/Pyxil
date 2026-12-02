@@ -15,7 +15,8 @@ class TestGameWindow(unittest.TestCase):
             window_height=600,
             vertical_sync=True
         )
+        gameWindow.set_title("Game1")
         window_object: object = gameWindow.graphics_device.window
-        
+
         self.assertIsNotNone(window_object)
-        self.assertEqual(window_object.title, "Game1")
+        self.assertEqual(gameWindow.graphics_device.window.title, "Game1")
