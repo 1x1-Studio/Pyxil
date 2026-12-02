@@ -16,5 +16,6 @@ class Vector2(object):
     def y(self):
         return self.__y
 
+    @staticmethod
     def zero():
         return Vector2(0, 0)
