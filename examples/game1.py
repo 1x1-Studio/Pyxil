@@ -18,6 +18,6 @@ class Game1(framework.Game):
 if __name__ == "__main__":
     game = Game1()
 
-    while True:
+    while game.running:
         game.update(game.gameTime)
         game.draw(game.spriteBatch)
