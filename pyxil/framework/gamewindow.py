@@ -1,3 +1,5 @@
+import glfw
+
 from pyxil.framework.vector2 import Vector2
 from pyxil.framework.graphics import GraphicsDevice, PresentationParameters
 
@@ -37,6 +39,6 @@ class GameWindow(object):
     def close(self) -> None:
         self.__graphics_device.close()
 
-    def set_title(self, title: str) -> None:
+    def set_title(self, title: str):
         self._window_title = title
-        self.__graphics_device.window.set_title(title)
+        
