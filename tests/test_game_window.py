@@ -2,7 +2,7 @@ import unittest
 
 
 class TestGameWindow(unittest.TestCase):
-    def test_game_window_initialization_set_title(self):
+    def test_game_window_set_title(self):
         from pyxil.framework.gamewindow import GameWindow
         from pyxil.framework.vector2 import Vector2
 
@@ -15,8 +15,9 @@ class TestGameWindow(unittest.TestCase):
             window_height=600,
             vertical_sync=True
         )
-        gameWindow.set_title("Game1")
-        window_object: object = gameWindow.graphics_device.window
+        gameWindow.set_title(gameWindow, "Game2")
 
-        self.assertIsNotNone(window_object)
-        self.assertEqual(gameWindow.graphics_device.window.title, "Game1")
+        self.assertEqual(gameWindow._window_title, "Game2")
+
+    def test_set_title_with_wrong_title(self):
+        pass

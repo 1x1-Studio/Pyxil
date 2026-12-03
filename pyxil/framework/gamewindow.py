@@ -39,6 +39,11 @@ class GameWindow(object):
     def close(self) -> None:
         self.__graphics_device.close()
 
-    def set_title(self, title: str):
+    def set_title(self, gameWindow, title: str):
         self._window_title = title
+
+        if isinstance(gameWindow, GameWindow):
+            window = gameWindow.graphics_device.window
+            glfw.set_window_title(window, self._window_title)
+
         
