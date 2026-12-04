@@ -46,4 +46,7 @@ class GameWindow(object):
 
         if isinstance(gameWindow, GameWindow):
             rtr_window: Union[glfw._GLFWwindowPointerT, object] = gameWindow.graphics_device.window
-            glfw.set_window_title(window=rtr_window, title=self._window_title)
+            glfw.set_window_title(
+                window=rtr_window,
+                title=self._window_title
+            )
