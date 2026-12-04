@@ -116,7 +116,7 @@ class Game(object):
                 self.running = False
             else:
                 device.clear()
-        
+
         if gameTime is self.gameTime:
             self.tick()
 

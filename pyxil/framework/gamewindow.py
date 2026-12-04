@@ -1,5 +1,7 @@
 import glfw
 
+from typing import Union
+
 from pyxil.framework.vector2 import Vector2
 from pyxil.framework.graphics import GraphicsDevice, PresentationParameters
 
@@ -43,7 +45,5 @@ class GameWindow(object):
         self._window_title = title
 
         if isinstance(gameWindow, GameWindow):
-            window = gameWindow.graphics_device.window
-            glfw.set_window_title(window, self._window_title)
-
-        
+            rtr_window: Union[glfw._GLFWwindowPointerT, object] = gameWindow.graphics_device.window
+            glfw.set_window_title(window=rtr_window, title=self._window_title)
